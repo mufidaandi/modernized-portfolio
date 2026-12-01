@@ -75,7 +75,7 @@ export default function Skills() {
         <div className="absolute bottom-1/3 left-0 w-72 h-72 bg-primary/5 rounded-full blur-[100px]" />
       </div>
 
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           ref={ref}
           variants={containerVariants}

@@ -24,8 +24,10 @@ const navItems = [
 export default function Navbar() {
   const [activeSection, setActiveSection] = useState("home");
   const [hoveredItem, setHoveredItem] = useState<string | null>(null);
-  const [isVisible, setIsVisible] = useState(true);
+  const [inHero, setInHero] = useState(true);
+  const [isNearTop, setIsNearTop] = useState(false);
   const [isHoveringNav, setIsHoveringNav] = useState(false);
+  const isVisible = inHero || isNearTop || isHoveringNav;
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   useEffect(() => {
@@ -33,6 +35,9 @@ export default function Navbar() {
     if (typeof window === "undefined") return;
 
     const handleScroll = () => {
+      const hero = document.getElementById("home");
+      setInHero(window.scrollY < (hero?.offsetHeight ?? 0) - 100);
+
       const sections = navItems.map((item) => item.href.substring(1));
       const scrollPosition = window.scrollY + 100;
 
@@ -51,13 +56,10 @@ export default function Navbar() {
     };
 
     const handleMouseMove = (e: MouseEvent) => {
-      if (e.clientY < 100 || isHoveringNav) {
-        setIsVisible(true);
-      } else {
-        setIsVisible(false);
-      }
+      setIsNearTop(e.clientY < 100);
     };
 
+    handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     window.addEventListener("mousemove", handleMouseMove, { passive: true });
     return () => {
