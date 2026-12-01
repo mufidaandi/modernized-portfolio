@@ -93,58 +93,6 @@ export default function About() {
 
             {/* Experience Cards */}
             <motion.div variants={itemVariants} className="space-y-6">
-              {/* QA Experience Card */}
-              <motion.div
-                whileHover={{ scale: 1.02, x: 5 }}
-                className="p-6 rounded-xl bg-card border border-border hover:border-primary/50 transition-all"
-              >
-                <div className="flex items-start gap-4">
-                  <div className="p-3 rounded-lg bg-primary/10 text-primary">
-                    <Briefcase className="h-6 w-6" />
-                  </div>
-                  <div>
-                    <h3 className="font-semibold text-lg">
-                      Accessibility QA Analyst
-                    </h3>
-                    <p className="text-primary text-sm mb-1">NEOGOV</p>
-                    <p className="text-muted-foreground text-sm">
-                      ~3 years experience
-                    </p>
-                    <p className="text-muted-foreground text-xs mt-1">
-                      WCAG &amp; Section 508 Audits · Jira · TestRail · DHS
-                      Trusted Tester Certified
-                    </p>
-                  </div>
-                </div>
-              </motion.div>
-
-              {/* Dev Experience Card */}
-              <motion.div
-                whileHover={{ scale: 1.02, x: 5 }}
-                className="p-6 rounded-xl bg-card border border-border hover:border-primary/50 transition-all"
-              >
-                <div className="flex items-start gap-4">
-                  <div className="p-3 rounded-lg bg-primary/10 text-primary">
-                    <Briefcase className="h-6 w-6" />
-                  </div>
-                  <div>
-                    <h3 className="font-semibold text-lg">
-                      Software Developer
-                    </h3>
-                    <p className="text-primary text-sm mb-1">
-                      Previous Experience
-                    </p>
-                    <p className="text-muted-foreground text-sm">
-                      2+ years experience
-                    </p>
-                    <p className="text-muted-foreground text-xs mt-1">
-                      Full Stack Development — the technical foundation behind
-                      my automation work
-                    </p>
-                  </div>
-                </div>
-              </motion.div>
-
               {/* Education Card 1 */}
               <motion.div
                 whileHover={{ scale: 1.02, x: 5 }}
@@ -187,7 +135,36 @@ export default function About() {
                     <p className="text-primary text-sm mb-1">
                       Computer Engineering
                     </p>
-                    <p className="text-muted-foreground text-sm">Philippines</p>
+                    <p className="text-muted-foreground text-sm">
+                      University of the Immaculate Conception, Philippines
+                    </p>
+                  </div>
+                </div>
+              </motion.div>
+
+              {/* Experience Card */}
+              <motion.div
+                whileHover={{ scale: 1.02, x: 5 }}
+                className="p-6 rounded-xl bg-card border border-border hover:border-primary/50 transition-all"
+              >
+                <div className="flex items-start gap-4">
+                  <div className="p-3 rounded-lg bg-primary/10 text-primary">
+                    <Briefcase className="h-6 w-6" />
+                  </div>
+                  <div>
+                    <h3 className="font-semibold text-lg">
+                      Full-Stack Software Engineer
+                    </h3>
+                    <p className="text-primary text-sm mb-1">
+                      Netzon Group &amp; Independent Projects
+                    </p>
+                    <p className="text-muted-foreground text-sm">
+                      2021 – Present
+                    </p>
+                    <p className="text-muted-foreground text-xs mt-1">
+                      React • Next.js • Node.js • PostgreSQL • REST APIs • AI
+                      Integrations
+                    </p>
                   </div>
                 </div>
               </motion.div>

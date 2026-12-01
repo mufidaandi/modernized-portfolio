@@ -6,10 +6,8 @@ import {
   Home,
   User,
   Code,
-  TestTube2,
   Briefcase,
   Mail,
-  FileDown,
   Menu,
   X,
 } from "lucide-react";
@@ -19,7 +17,6 @@ const navItems = [
   { name: "Home", href: "#home", icon: Home },
   { name: "About", href: "#about", icon: User },
   { name: "Skills", href: "#skills", icon: Code },
-  { name: "Testing", href: "#testing-approach", icon: TestTube2 },
   { name: "Projects", href: "#projects", icon: Briefcase },
   { name: "Contact", href: "#contact", icon: Mail },
 ];
@@ -159,22 +156,6 @@ export default function Navbar() {
                 {/* Divider */}
                 <div className="h-px bg-border/50 my-4" />
 
-                {/* Resume Download */}
-                <motion.button
-                  onClick={() => {
-                    const link = document.createElement("a");
-                    link.href = "/Mufida_Resume_2026.pdf";
-                    link.download = "Mufida_Resume_2026.pdf";
-                    link.click();
-                    setIsMobileMenuOpen(false);
-                  }}
-                  className="w-full flex items-center gap-4 px-4 py-3 rounded-xl text-muted-foreground hover:bg-primary/10 hover:text-foreground transition-all"
-                  whileTap={{ scale: 0.98 }}
-                >
-                  <FileDown className="w-5 h-5" strokeWidth={2} />
-                  <span className="font-medium">Download Resume</span>
-                </motion.button>
-
                 {/* Theme Toggle */}
                 <div className="flex items-center gap-4 px-4 py-3">
                   <span className="text-sm text-muted-foreground font-medium">
@@ -271,47 +252,6 @@ export default function Navbar() {
               <ThemeToggle />
             </div>
 
-            {/* Divider */}
-            <div className="w-px h-8 bg-border/50 mx-1" />
-
-            {/* Resume Download Icon */}
-            <motion.button
-              onClick={() => {
-                const link = document.createElement("a");
-                link.href = "/Mufida_Resume_2026.pdf";
-                link.download = "Mufida_Resume_2026.pdf";
-                link.click();
-              }}
-              onMouseEnter={() => setHoveredItem("Resume")}
-              onMouseLeave={() => setHoveredItem(null)}
-              className="relative flex flex-col items-center justify-center text-muted-foreground transition-all duration-300"
-              whileHover={{ y: -8 }}
-              whileTap={{ scale: 0.95 }}
-              aria-label="Download Resume"
-            >
-              <motion.div
-                className="relative p-3 rounded-xl hover:bg-primary/10 transition-all"
-                animate={{
-                  scale: hoveredItem === "Resume" ? 1.3 : 1,
-                }}
-              >
-                <FileDown className="w-5 h-5" strokeWidth={2} />
-              </motion.div>
-
-              {/* Tooltip */}
-              <AnimatePresence>
-                {hoveredItem === "Resume" && (
-                  <motion.div
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: 10 }}
-                    className="absolute -bottom-12 px-3 py-1.5 bg-popover/95 backdrop-blur-sm text-popover-foreground text-xs font-medium rounded-lg border border-border/50 whitespace-nowrap shadow-lg"
-                  >
-                    Resume
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </motion.button>
           </div>
         </div>
       </motion.nav>

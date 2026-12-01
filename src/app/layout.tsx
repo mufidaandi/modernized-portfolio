@@ -17,26 +17,25 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Mufida | QA Automation Engineer",
+  title: "Mufida | Full Stack Software Developer",
   description:
-    "QA Automation Engineer with a full stack development background. I write Playwright test suites, wire up CI pipelines, and run accessibility audits (WCAG/Section 508) — combining hands-on QA experience with the ability to read, write, and debug the code under test.",
+    "Full Stack Software Developer building end-to-end web applications with React, Next.js, Node.js, and PostgreSQL — including REST APIs, third-party integrations, and AI-powered features.",
   keywords: [
-    "QA Automation Engineer",
-    "Test Automation",
-    "Playwright",
-    "CI/CD",
-    "Accessibility Testing",
-    "WCAG",
-    "Section 508",
-    "Software Testing",
+    "Full Stack Software Developer",
     "Full Stack Development",
+    "React",
+    "Next.js",
+    "Node.js",
+    "PostgreSQL",
+    "REST APIs",
+    "AI Integrations",
     "TypeScript",
   ],
   authors: [{ name: "Mufida" }],
   openGraph: {
-    title: "Mufida | QA Automation Engineer",
+    title: "Mufida | Full Stack Software Developer",
     description:
-      "QA Automation Engineer with a full stack development background — building Playwright test suites and CI pipelines, backed by real accessibility audit experience.",
+      "Full Stack Software Developer building end-to-end web applications with React, Next.js, Node.js, and PostgreSQL, plus AI-powered features.",
     type: "website",
   },
 };

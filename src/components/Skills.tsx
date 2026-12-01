@@ -8,21 +8,6 @@ import { ChevronDown } from "lucide-react";
 
 const skillCategories = [
   {
-    title: "Test Automation & QA",
-    skills: [
-      "Playwright",
-      "API Testing",
-      "CI/CD (GitHub Actions)",
-      "Test Strategy & Planning",
-      "WCAG 2.1/2.2 & Section 508",
-      "Accessibility Testing",
-      "Screen Readers",
-      "Jira",
-      "TestRail",
-      "Cross-Browser Testing",
-    ],
-  },
-  {
     title: "Frontend",
     skills: [
       "React",
@@ -113,8 +98,8 @@ export default function Skills() {
               }}
             />
             <p className="text-muted-foreground mt-6 max-w-2xl mx-auto">
-              A toolkit built around testing software thoroughly — and
-              understanding the code well enough to know where it breaks.
+              A full-stack toolkit for building complete web applications —
+              from the interface to the database and everything between.
             </p>
           </motion.div>
 
@@ -165,10 +150,10 @@ export default function Skills() {
             </p>
             <div className="flex flex-wrap justify-center gap-3">
               {[
-                "Playwright",
-                "Test Strategy & Planning",
-                "CI/CD Pipelines",
+                "Next.js",
                 "TypeScript",
+                "Prisma",
+                "AI Integrations",
               ].map(
                 (tech) => (
                   <motion.div
@@ -191,21 +176,21 @@ export default function Skills() {
       <div
         onClick={() =>
           document
-            .getElementById("testing-approach")
+            .getElementById("projects")
             ?.scrollIntoView({ behavior: "smooth" })
         }
         onKeyDown={(e) => {
           if (e.key === "Enter" || e.key === " ") {
             e.preventDefault();
             document
-              .getElementById("testing-approach")
+              .getElementById("projects")
               ?.scrollIntoView({ behavior: "smooth" });
           }
         }}
         tabIndex={0}
         className="absolute bottom-0 left-0 w-full h-32 flex items-end justify-center pb-8 cursor-pointer hover:bg-gradient-to-t hover:from-primary/5 to-transparent transition-all duration-700 group z-20 focus:outline-none focus:ring-2 focus:ring-primary/50"
         role="button"
-        aria-label="Scroll to Testing Approach section"
+        aria-label="Scroll to Projects section"
       >
         <motion.div
           animate={{ y: [0, 5, 0] }}

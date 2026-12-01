@@ -43,8 +43,8 @@ export default function ChatBubble() {
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const suggestions = [
-    "What's her QA and testing background?",
-    "Does she write automated tests?",
+    "What's her full-stack experience?",
+    "Has she built AI-powered apps?",
     "What is Mufida's tech stack?",
     "What projects has she built?",
     "Is she available for work?",

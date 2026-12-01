@@ -6,9 +6,9 @@ import { ArrowDown, Github, Linkedin, Mail, ChevronDown } from "lucide-react";
 import { useState, useEffect } from "react";
 
 const titles = [
-  "a QA automation engineer",
-  "an accessibility QA specialist",
-  "a full stack developer at heart",
+  "a full stack software developer",
+  "a React & Next.js developer",
+  "an AI-powered app builder",
 ];
 
 const TypewriterEffect = ({ text }: { text: string }) => {
@@ -85,7 +85,7 @@ export default function Hero() {
           className="text-4xl sm:text-6xl lg:text-7xl font-bold mb-4"
         >
           <span className="bg-gradient-to-r from-primary via-purple-500 to-violet-500 bg-clip-text text-transparent">
-            i&apos;m mufida :)
+            i&apos;m mufida
           </span>
         </motion.h1>
 
@@ -107,11 +107,9 @@ export default function Hero() {
           transition={{ duration: 0.5, delay: 0.3 }}
           className="text-muted-foreground text-base sm:text-lg max-w-2xl mx-auto mb-8 leading-relaxed"
         >
-          I test software for a living — accessibility audits, manual QA, and
-          now automated coverage with Playwright. Coming up as a developer
-          first means I don’t just find bugs, I can read the source, write
-          the tests, and build the tooling that catches them before they
-          ship.
+          I build full-stack web applications end to end — React and Next.js
+          on the front, Node.js and PostgreSQL behind it, with REST APIs and
+          AI integrations that make products smarter and more useful.
         </motion.p>
 
         {/* Social Links */}

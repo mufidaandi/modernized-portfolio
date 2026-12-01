@@ -9,7 +9,6 @@ import {
   Github,
   Linkedin,
   Send,
-  Download,
   ArrowUp,
   Loader2,
 } from "lucide-react";
@@ -274,23 +273,7 @@ export default function Contact() {
             </Button>
           </motion.form>
 
-          {/* Download Resume Button */}
-          <motion.div variants={itemVariants} className="mb-16">
-            <Button
-              size="lg"
-              variant="outline"
-              className="font-mono hover:bg-primary/10"
-              onClick={() => {
-                const link = document.createElement("a");
-                link.href = "/Mufida_Resume_2026.pdf";
-                link.download = "Mufida_Resume_2026.pdf";
-                link.click();
-              }}
-            >
-              <Download className="h-5 w-5 mr-2" />
-              Download Resume
-            </Button>
-          </motion.div>
+          <div className="mb-16" />
 
           {/* Contact Links */}
           <motion.div
