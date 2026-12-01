@@ -83,12 +83,12 @@ export default function Skills() {
           animate={isInView ? "visible" : "hidden"}
         >
           {/* Section Header */}
-          <motion.div variants={itemVariants} className="text-center mb-16">
+          <motion.div variants={itemVariants} className="mb-16">
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">
               Skills & Technologies
             </h2>
             <motion.div
-              className="w-24 h-1 bg-gradient-to-r from-primary to-purple-500 mx-auto rounded-full"
+              className="w-24 h-1 bg-gradient-to-r from-primary to-purple-500 origin-left rounded-full"
               initial={{ scaleX: 0 }}
               animate={isInView ? { scaleX: 1 } : { scaleX: 0 }}
               transition={{
@@ -97,7 +97,7 @@ export default function Skills() {
                 ease: "easeInOut",
               }}
             />
-            <p className="text-muted-foreground mt-6 max-w-2xl mx-auto">
+            <p className="text-muted-foreground mt-6 max-w-2xl">
               A full-stack toolkit for building complete web applications —
               from the interface to the database and everything between.
             </p>
@@ -105,17 +105,12 @@ export default function Skills() {
 
           {/* Skills Grid */}
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {skillCategories.map((category, categoryIndex) => (
+            {skillCategories.map((category) => (
               <motion.div
                 key={category.title}
                 variants={itemVariants}
                 whileHover={{ scale: 1.03, y: -8 }}
-                className={`p-6 rounded-xl bg-card border border-border hover:border-primary hover:ring-2 hover:ring-accent hover:ring-offset-2 hover:ring-offset-background transition-all duration-300 ${
-                  categoryIndex === skillCategories.length - 1 &&
-                  skillCategories.length % 3 !== 0
-                    ? "lg:col-span-1 md:col-span-2 lg:col-start-2"
-                    : ""
-                }`}
+                className="p-6 rounded-xl bg-card border border-border hover:border-primary hover:ring-2 hover:ring-accent hover:ring-offset-2 hover:ring-offset-background transition-all duration-300"
               >
                 <h3 className="font-mono font-semibold text-lg mb-4 text-primary">
                   {`{ ${category.title} }`}

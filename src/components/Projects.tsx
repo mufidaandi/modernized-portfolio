@@ -192,12 +192,12 @@ export default function Projects() {
           animate={isInView ? "visible" : "hidden"}
         >
           {/* Section Header */}
-          <motion.div variants={itemVariants} className="text-center mb-16">
+          <motion.div variants={itemVariants} className="mb-16">
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">
               Featured Projects
             </h2>
             <motion.div
-              className="w-24 h-1 bg-gradient-to-r from-primary to-purple-500 mx-auto rounded-full"
+              className="w-24 h-1 bg-gradient-to-r from-primary to-purple-500 origin-left rounded-full"
               initial={{ scaleX: 0 }}
               animate={isInView ? { scaleX: 1 } : { scaleX: 0 }}
               transition={{
@@ -206,7 +206,7 @@ export default function Projects() {
                 ease: "easeInOut",
               }}
             />
-            <p className="text-muted-foreground mt-6 max-w-2xl mx-auto">
+            <p className="text-muted-foreground mt-6 max-w-2xl">
               A selection of projects that showcase my skills in full-stack
               development and problem-solving, from AI-powered apps to
               production backends.

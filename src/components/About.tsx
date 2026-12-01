@@ -43,12 +43,12 @@ export default function About() {
           animate={isInView ? "visible" : "hidden"}
         >
           {/* Section Header */}
-          <motion.div variants={itemVariants} className="text-center mb-16">
+          <motion.div variants={itemVariants} className="mb-16">
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-4">
               About Me
             </h2>
             <motion.div
-              className="w-24 h-1 bg-gradient-to-r from-primary to-purple-500 mx-auto rounded-full"
+              className="w-24 h-1 bg-gradient-to-r from-primary to-purple-500 origin-left rounded-full"
               initial={{ scaleX: 0 }}
               animate={isInView ? { scaleX: 1 } : { scaleX: 0 }}
               transition={{
