@@ -65,45 +65,29 @@ export default function About() {
               <p className="text-muted-foreground leading-relaxed text-lg">
                 Hi, I&apos;m{" "}
                 <span className="text-primary font-semibold">Mufida</span> — I
-                test software to make sure it actually works, and I build
-                software to understand how it breaks.
+                build full-stack web applications and automated systems that
+                are fast, reliable, and built for real users.
               </p>
 
               <p className="text-muted-foreground leading-relaxed">
-                I&apos;m currently an{" "}
-                <span className="text-foreground font-medium">
-                  Accessibility QA Analyst at NEOGOV
-                </span>{" "}
-                (~3 years), running WCAG 2.1/2.2 and Section 508 compliance
-                audits — DHS Trusted Tester certified — and tracking findings
-                in Jira and TestRail for a US-based product team.
+                With a background in Computer Engineering and full-stack web
+                development, I bridge the gap between shipping features quickly
+                and making sure they actually work. I build end-to-end
+                applications using TypeScript, React, Next.js, Node.js, and
+                PostgreSQL, integrating third-party APIs, payment systems, and
+                AI capabilities.
               </p>
 
               <p className="text-muted-foreground leading-relaxed">
-                Before that I trained as a full stack developer —{" "}
-                <span className="text-foreground font-medium">
-                  Dean&apos;s Honour
-                </span>{" "}
-                grad of Lambton College&apos;s Full Stack Software Development
-                program — and I never stopped shipping code on the side.
-                That&apos;s exactly why I&apos;m moving into QA automation: I
-                don&apos;t just click through an app looking for bugs, I can
-                read the source, write{" "}
-                <span className="text-primary">Playwright</span> suites
-                against real APIs and UIs, and wire them into CI.
-              </p>
-
-              <p className="text-muted-foreground leading-relaxed">
-                Lately that&apos;s meant writing real Playwright test suites —
-                API tests, CRUD flows, auth flows, smoke tests — and hooking
-                them into GitHub Actions for two of my own projects, because I
-                wanted proof, not just a claim, that I can do this.
+                Today, I pair hands-on engineering with modern AI workflows
+                (Claude Code, LLM APIs) to accelerate development—while relying
+                on my software engineering background to critically evaluate,
+                debug, and verify every line of code before it ships.
               </p>
 
               <p className="text-foreground font-medium italic border-l-4 border-primary pl-4 mt-8">
-                ✨ I don&apos;t just want to find what&apos;s broken — I want
-                to understand it well enough to write the test that catches
-                it next time.
+                ✨ I don&apos;t just want to generate code — I want to engineer
+                reliable products people enjoy using.
               </p>
             </motion.div>
 
