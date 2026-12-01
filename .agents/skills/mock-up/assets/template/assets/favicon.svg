@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Replace with the client's mark (white on the chrome color). -->
+  <rect width="64" height="64" rx="14" fill="#0b0b0b"/>
+  <text x="32" y="42" text-anchor="middle" font-family="Helvetica, Arial, sans-serif" font-weight="800" font-size="28" fill="#fff">{{INITIALS}}</text>
+</svg>

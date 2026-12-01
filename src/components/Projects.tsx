@@ -21,7 +21,7 @@ type Project = {
   description: string;
   tags: string[];
   liveUrl: string;
-  githubUrl: string;
+  githubUrl?: string;
   image: string;
   videoUrl: string;
   featured: boolean;
@@ -75,6 +75,42 @@ const projects: Project[] = [
     videoUrl: "", // Can add demo video later
     featured: false,
     gradient: "from-purple-500 to-pink-500",
+  },
+  {
+    id: 7,
+    title: "Ask Dra. Andi",
+    description:
+      "A telehealth platform for a solo medical practice in the Philippines. Patients book and pay for video consultations and receive prescriptions and medical certificates, while the doctor manages the schedule, payments, and patient records in one place.",
+    tags: ["Next.js", "React", "TypeScript", "Prisma", "PostgreSQL"],
+    liveUrl: "https://askdraandi.com",
+    image: "/projects/ask-dra-andi.png",
+    videoUrl: "",
+    featured: false,
+    gradient: "from-teal-500 to-emerald-500",
+  },
+  {
+    id: 8,
+    title: "dosyn",
+    description:
+      "A tracker for people on GLP-1 medications that keeps the injection schedule, doses, injection sites, weight, and side effects in one place. It records and educates only, with no medical advice.",
+    tags: ["Next.js", "React", "TypeScript", "Prisma", "PostgreSQL"],
+    liveUrl: "https://dosyn.heymufi.com",
+    image: "/projects/dosyn.png",
+    videoUrl: "",
+    featured: false,
+    gradient: "from-orange-500 to-amber-500",
+  },
+  {
+    id: 9,
+    title: "Quizzer",
+    description:
+      "A French A1 study app that quizzes you on 36 handbook lessons, brings missed questions back sooner, shows a dashboard of weak spots, and ends with a comprehensive exam. Progress stays in your browser, with no accounts.",
+    tags: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Motion"],
+    liveUrl: "https://quizzer.heymufi.com",
+    image: "/projects/quizzer.png",
+    videoUrl: "",
+    featured: false,
+    gradient: "from-sky-500 to-indigo-500",
   },
   {
     id: 3,
@@ -342,22 +378,24 @@ export default function Projects() {
                         Watch Demo
                       </Button>
                     )}
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      className="font-mono group/btn hover:bg-primary hover:text-primary-foreground hover:border-primary hover:scale-105 hover:ring-2 hover:ring-accent hover:ring-offset-2 hover:ring-offset-card transition-all duration-300"
-                      asChild
-                    >
-                      <a
-                        href={project.githubUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`View source code for ${project.title} on GitHub`}
+                    {project.githubUrl && (
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        className="font-mono group/btn hover:bg-primary hover:text-primary-foreground hover:border-primary hover:scale-105 hover:ring-2 hover:ring-accent hover:ring-offset-2 hover:ring-offset-card transition-all duration-300"
+                        asChild
                       >
-                        <Github className="h-4 w-4 mr-2" />
-                        Code
-                      </a>
-                    </Button>
+                        <a
+                          href={project.githubUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`View source code for ${project.title} on GitHub`}
+                        >
+                          <Github className="h-4 w-4 mr-2" />
+                          Code
+                        </a>
+                      </Button>
+                    )}
                     <Button
                       size="sm"
                       className="font-mono group/btn hover:scale-105 hover:ring-2 hover:ring-accent hover:ring-offset-2 hover:ring-offset-card transition-all duration-300"
