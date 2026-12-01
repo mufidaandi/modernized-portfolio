@@ -4,14 +4,7 @@ import { motion, Variants } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
-import {
-  Mail,
-  Github,
-  Linkedin,
-  Send,
-  ArrowUp,
-  Loader2,
-} from "lucide-react";
+import { Mail, Github, Linkedin, Send, ArrowUp, Loader2 } from "lucide-react";
 
 export default function Contact() {
   const ref = useRef(null);
@@ -132,7 +125,6 @@ export default function Contact() {
           variants={containerVariants}
           initial="hidden"
           animate={isInView ? "visible" : "hidden"}
-          className="text-center"
         >
           {/* Section Header */}
           <motion.div variants={itemVariants} className="mb-12 text-left">
@@ -151,158 +143,162 @@ export default function Contact() {
             />
           </motion.div>
 
-          {/* Message */}
-          <motion.div variants={itemVariants} className="mb-12">
-            <p className="text-muted-foreground text-lg max-w-2xl mx-auto leading-relaxed">
-              I&apos;m currently open to new opportunities and collaborations.
-              Whether you have a question, a project idea, or just want to say
-              hi — I&apos;d love to hear from you!
-            </p>
-          </motion.div>
-
-          {/* Contact Form */}
-          <motion.form
-            variants={itemVariants}
-            onSubmit={handleSubmit}
-            className="max-w-2xl mx-auto mb-16 space-y-6"
-          >
-            {/* Name Field */}
+          <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
+            {/* Left column: message and contact links */}
             <div>
-              <label
-                htmlFor="name"
-                className="block text-sm font-mono text-muted-foreground mb-2 text-left"
-              >
-                Name
-              </label>
-              <input
-                type="text"
-                id="name"
-                name="name"
-                value={formData.name}
-                onChange={handleChange}
-                required
-                maxLength={100}
-                disabled={status === "loading"}
-                className="w-full px-4 py-3 bg-background border-2 border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all disabled:opacity-50 disabled:cursor-not-allowed"
-                placeholder="Your name"
-              />
-            </div>
-
-            {/* Email Field */}
-            <div>
-              <label
-                htmlFor="email"
-                className="block text-sm font-mono text-muted-foreground mb-2 text-left"
-              >
-                Email
-              </label>
-              <input
-                type="email"
-                id="email"
-                name="email"
-                value={formData.email}
-                onChange={handleChange}
-                required
-                disabled={status === "loading"}
-                className="w-full px-4 py-3 bg-background border-2 border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all disabled:opacity-50 disabled:cursor-not-allowed"
-                placeholder="your.email@example.com"
-              />
-            </div>
-
-            {/* Message Field */}
-            <div>
-              <label
-                htmlFor="message"
-                className="block text-sm font-mono text-muted-foreground mb-2 text-left"
-              >
-                Message
-              </label>
-              <textarea
-                id="message"
-                name="message"
-                value={formData.message}
-                onChange={handleChange}
-                required
-                maxLength={2000}
-                rows={6}
-                disabled={status === "loading"}
-                className="w-full px-4 py-3 bg-background border-2 border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all resize-none disabled:opacity-50 disabled:cursor-not-allowed"
-                placeholder="Your message..."
-              />
-            </div>
-
-            {/* Status Messages */}
-            {status === "success" && (
-              <motion.div
-                initial={{ opacity: 0, y: -10 }}
-                animate={{ opacity: 1, y: 0 }}
-                className="p-4 bg-green-500/10 border-2 border-green-500/50 rounded-lg text-green-400 text-sm font-mono"
-              >
-                ✓ Message sent successfully! I&apos;ll get back to you soon.
+              <motion.div variants={itemVariants} className="mb-10">
+                <p className="text-muted-foreground text-lg leading-relaxed">
+                  I&apos;m currently open to new opportunities and
+                  collaborations. Whether you have a question, a project idea,
+                  or just want to say hi — I&apos;d love to hear from you!
+                </p>
               </motion.div>
-            )}
 
-            {status === "error" && (
+              {/* Contact Links */}
               <motion.div
-                initial={{ opacity: 0, y: -10 }}
-                animate={{ opacity: 1, y: 0 }}
-                className="p-4 bg-red-500/10 border-2 border-red-500/50 rounded-lg text-red-400 text-sm font-mono"
+                variants={containerVariants}
+                className="flex flex-col items-start gap-6"
               >
-                ✗ {errorMessage}
+                {contactLinks.map((link) => (
+                  <motion.a
+                    key={link.name}
+                    variants={itemVariants}
+                    href={link.href}
+                    target={link.name !== "Email" ? "_blank" : undefined}
+                    rel={
+                      link.name !== "Email" ? "noopener noreferrer" : undefined
+                    }
+                    className={`group flex items-center gap-3 text-muted-foreground transition-colors ${link.color}`}
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                    aria-label={
+                      link.name === "GitHub"
+                        ? "Visit Mufida's GitHub profile at github.com/mufidaandi"
+                        : link.name === "LinkedIn"
+                          ? "Connect with Mufida on LinkedIn at linkedin.com/in/mufidaandi"
+                          : "Email Mufida at contact@heymufi.com"
+                    }
+                  >
+                    <link.icon className="h-5 w-5" />
+                    <span className="font-mono text-sm">{link.label}</span>
+                  </motion.a>
+                ))}
               </motion.div>
-            )}
+            </div>
 
-            {/* Submit Button */}
-            <Button
-              type="submit"
-              size="lg"
-              disabled={status === "loading"}
-              className="w-full font-mono group bg-gradient-to-r from-primary to-purple-500 hover:shadow-lg hover:shadow-primary/50 transition-all duration-300"
+            {/* Right column: contact form */}
+            <motion.form
+              variants={itemVariants}
+              onSubmit={handleSubmit}
+              className="space-y-6"
             >
-              {status === "loading" ? (
-                <>
-                  <Loader2 className="h-5 w-5 mr-2 animate-spin" />
-                  Sending...
-                </>
-              ) : (
-                <>
-                  <Send className="h-5 w-5 mr-2 group-hover:translate-x-1 transition-transform" />
-                  Send Message
-                </>
+              {/* Name Field */}
+              <div>
+                <label
+                  htmlFor="name"
+                  className="block text-sm font-mono text-muted-foreground mb-2 text-left"
+                >
+                  Name
+                </label>
+                <input
+                  type="text"
+                  id="name"
+                  name="name"
+                  value={formData.name}
+                  onChange={handleChange}
+                  required
+                  maxLength={100}
+                  disabled={status === "loading"}
+                  className="w-full px-4 py-3 bg-background border-2 border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                  placeholder="Your name"
+                />
+              </div>
+
+              {/* Email Field */}
+              <div>
+                <label
+                  htmlFor="email"
+                  className="block text-sm font-mono text-muted-foreground mb-2 text-left"
+                >
+                  Email
+                </label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  value={formData.email}
+                  onChange={handleChange}
+                  required
+                  disabled={status === "loading"}
+                  className="w-full px-4 py-3 bg-background border-2 border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                  placeholder="your.email@example.com"
+                />
+              </div>
+
+              {/* Message Field */}
+              <div>
+                <label
+                  htmlFor="message"
+                  className="block text-sm font-mono text-muted-foreground mb-2 text-left"
+                >
+                  Message
+                </label>
+                <textarea
+                  id="message"
+                  name="message"
+                  value={formData.message}
+                  onChange={handleChange}
+                  required
+                  maxLength={2000}
+                  rows={6}
+                  disabled={status === "loading"}
+                  className="w-full px-4 py-3 bg-background border-2 border-border rounded-lg focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all resize-none disabled:opacity-50 disabled:cursor-not-allowed"
+                  placeholder="Your message..."
+                />
+              </div>
+
+              {/* Status Messages */}
+              {status === "success" && (
+                <motion.div
+                  initial={{ opacity: 0, y: -10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  className="p-4 bg-green-500/10 border-2 border-green-500/50 rounded-lg text-green-400 text-sm font-mono"
+                >
+                  ✓ Message sent successfully! I&apos;ll get back to you soon.
+                </motion.div>
               )}
-            </Button>
-          </motion.form>
 
-          <div className="mb-16" />
+              {status === "error" && (
+                <motion.div
+                  initial={{ opacity: 0, y: -10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  className="p-4 bg-red-500/10 border-2 border-red-500/50 rounded-lg text-red-400 text-sm font-mono"
+                >
+                  ✗ {errorMessage}
+                </motion.div>
+              )}
 
-          {/* Contact Links */}
-          <motion.div
-            variants={containerVariants}
-            className="flex flex-col sm:flex-row justify-center items-center gap-6 sm:gap-12"
-          >
-            {contactLinks.map((link) => (
-              <motion.a
-                key={link.name}
-                variants={itemVariants}
-                href={link.href}
-                target={link.name !== "Email" ? "_blank" : undefined}
-                rel={link.name !== "Email" ? "noopener noreferrer" : undefined}
-                className={`group flex items-center gap-3 text-muted-foreground transition-colors ${link.color}`}
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                aria-label={
-                  link.name === "GitHub"
-                    ? "Visit Mufida's GitHub profile at github.com/mufidaandi"
-                    : link.name === "LinkedIn"
-                      ? "Connect with Mufida on LinkedIn at linkedin.com/in/mufidaandi"
-                      : "Email Mufida at contact@heymufi.com"
-                }
+              {/* Submit Button */}
+              <Button
+                type="submit"
+                size="lg"
+                disabled={status === "loading"}
+                className="w-full font-mono group bg-gradient-to-r from-primary to-purple-500 hover:shadow-lg hover:shadow-primary/50 transition-all duration-300"
               >
-                <link.icon className="h-5 w-5" />
-                <span className="font-mono text-sm">{link.label}</span>
-              </motion.a>
-            ))}
-          </motion.div>
+                {status === "loading" ? (
+                  <>
+                    <Loader2 className="h-5 w-5 mr-2 animate-spin" />
+                    Sending...
+                  </>
+                ) : (
+                  <>
+                    <Send className="h-5 w-5 mr-2 group-hover:translate-x-1 transition-transform" />
+                    Send Message
+                  </>
+                )}
+              </Button>
+            </motion.form>
+          </div>
         </motion.div>
       </div>
 

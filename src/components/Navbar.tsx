@@ -36,7 +36,7 @@ export default function Navbar() {
 
     const handleScroll = () => {
       const hero = document.getElementById("home");
-      setInHero(window.scrollY < (hero?.offsetHeight ?? 0) - 100);
+      setInHero(window.scrollY < (hero?.offsetHeight ?? 0) / 2);
 
       const sections = navItems.map((item) => item.href.substring(1));
       const scrollPosition = window.scrollY + 100;
