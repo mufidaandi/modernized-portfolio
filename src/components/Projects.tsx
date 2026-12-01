@@ -23,9 +23,9 @@ type Project = {
   githubUrl?: string;
   image: string;
   videoUrl: string;
-  featured: boolean;
-  gradient: string;
 };
+
+const INITIAL_COUNT = 6;
 
 const projects: Project[] = [
   {
@@ -46,8 +46,6 @@ const projects: Project[] = [
     image: "/projects/ExpenSure Screenshot.png", // Add your image to public/projects/
     videoUrl:
       "https://www.loom.com/embed/5c340b24201f46efba86850c25021fa1?sid=2aa885e8-3953-4a90-a96c-3ac7a143a22a", // Add your Loom embed URL here (e.g., "https://www.loom.com/embed/YOUR_VIDEO_ID")
-    featured: true,
-    gradient: "from-violet-500 to-purple-600",
   },
 
   {
@@ -67,8 +65,6 @@ const projects: Project[] = [
     githubUrl: "https://github.com/mufidaandi/mufi-chatbot",
     image: "/projects/chatbot.png",
     videoUrl: "", // Can add demo video later
-    featured: false,
-    gradient: "from-purple-500 to-pink-500",
   },
   {
     id: 7,
@@ -79,8 +75,6 @@ const projects: Project[] = [
     liveUrl: "https://askdraandi.com",
     image: "/projects/ask-dra-andi.png",
     videoUrl: "",
-    featured: false,
-    gradient: "from-teal-500 to-emerald-500",
   },
   {
     id: 8,
@@ -91,8 +85,6 @@ const projects: Project[] = [
     liveUrl: "https://dosyn.heymufi.com",
     image: "/projects/dosyn.png",
     videoUrl: "",
-    featured: false,
-    gradient: "from-orange-500 to-amber-500",
   },
   {
     id: 9,
@@ -103,8 +95,6 @@ const projects: Project[] = [
     liveUrl: "https://quizzer.heymufi.com",
     image: "/projects/quizzer.png",
     videoUrl: "",
-    featured: false,
-    gradient: "from-sky-500 to-indigo-500",
   },
   {
     id: 3,
@@ -116,8 +106,6 @@ const projects: Project[] = [
     githubUrl: "https://github.com/mufidaandi/mufidaandi.github.io",
     image: "/projects/portfolio-v1.png", // Add your image to public/projects/
     videoUrl: "", // Add your Loom embed URL here
-    featured: false,
-    gradient: "from-blue-500 to-cyan-500",
   },
   {
     id: 4,
@@ -135,8 +123,6 @@ const projects: Project[] = [
     githubUrl: "https://github.com/mufidaandi/email-api", // Update with actual repo
     image: "/projects/email-api.png", // Add your screenshot
     videoUrl: "",
-    featured: false,
-    gradient: "from-cyan-500 to-blue-500",
   },
   {
     id: 5,
@@ -148,8 +134,6 @@ const projects: Project[] = [
     githubUrl: "https://github.com/mufidaandi/rasvels-pet-store",
     image: "/projects/PetStore.jpg", // Add your image to public/projects/
     videoUrl: "", // Add your Loom embed URL here
-    featured: false,
-    gradient: "from-orange-500 to-red-500",
   },
   {
     id: 6,
@@ -161,8 +145,6 @@ const projects: Project[] = [
     githubUrl: "https://github.com/mufidaandi/rasvels",
     image: "/projects/rasvels.jpg", // Add your image to public/projects/
     videoUrl: "", // Add your Loom embed URL here
-    featured: false,
-    gradient: "from-emerald-500 to-teal-500",
   },
 ];
 
@@ -173,7 +155,7 @@ export default function Projects() {
   const [selectedImage, setSelectedImage] = useState<string | null>(null);
   const [showAll, setShowAll] = useState(false);
 
-  const visibleProjects = showAll ? projects : projects.slice(0, 5);
+  const visibleProjects = showAll ? projects : projects.slice(0, INITIAL_COUNT);
 
   const containerVariants: Variants = {
     hidden: { opacity: 0 },
@@ -231,27 +213,19 @@ export default function Projects() {
             </p>
           </motion.div>
 
-          {/* Bento Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {/* Project Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {visibleProjects.map((project, index) => (
               <motion.div
                 key={project.id}
-                initial={index < 5 ? "hidden" : { opacity: 1, y: 0 }}
+                initial={index < INITIAL_COUNT ? "hidden" : { opacity: 1, y: 0 }}
                 animate="visible"
-                variants={index < 5 ? itemVariants : undefined}
-                whileHover={{ scale: 1.03, y: -8 }}
-                className={`group relative rounded-2xl bg-card border border-border hover:border-primary hover:ring-2 hover:ring-accent hover:ring-offset-2 hover:ring-offset-background overflow-hidden transition-all duration-300 ${
-                  project.featured ? "md:col-span-2 lg:col-span-2" : ""
-                }`}
+                variants={index < INITIAL_COUNT ? itemVariants : undefined}
+                className="group relative -m-3 flex flex-col rounded-2xl p-3 transition-colors duration-300 motion-reduce:transition-none hover:bg-muted/60 focus-within:bg-muted/60"
               >
-                {/* Gradient overlay */}
-                <div
-                  className={`absolute inset-0 bg-gradient-to-br ${project.gradient} opacity-0 group-hover:opacity-10 transition-opacity duration-300`}
-                />
-
                 {/* Project Image */}
                 <div
-                  className="relative w-full h-48 bg-muted/30 overflow-hidden cursor-pointer group/image"
+                  className="relative aspect-video w-full overflow-hidden rounded-xl bg-muted/30 cursor-pointer group/image"
                   onClick={() => {
                     if (project.videoUrl) {
                       setSelectedVideo(project.videoUrl);
@@ -265,7 +239,8 @@ export default function Projects() {
                       src={project.image}
                       alt={`Screenshot of ${project.title} - ${project.description.substring(0, 80)}...`}
                       fill
-                      className="object-cover group-hover:scale-105 transition-transform duration-500"
+                      sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+                      className="object-cover object-top"
                     />
                   ) : (
                     <div className="w-full h-full flex items-center justify-center text-muted-foreground/50">
@@ -274,21 +249,22 @@ export default function Projects() {
                   )}
                   {/* Video Play Button Overlay */}
                   {project.videoUrl && (
-                    <div className="absolute inset-0 bg-black/40 opacity-0 group-hover/image:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                      <div className="bg-primary/90 rounded-full p-4 group-hover/image:scale-110 transition-transform duration-300">
+                    <div className="absolute inset-0 bg-black/40 opacity-0 group-hover/image:opacity-100 transition-opacity duration-300 motion-reduce:transition-none flex items-center justify-center">
+                      <div className="bg-primary/90 rounded-full p-4">
                         <Play className="h-8 w-8 text-white fill-white" />
                       </div>
                     </div>
                   )}
                   {/* Image Expand Icon Overlay - only show if no video */}
                   {!project.videoUrl && project.image && (
-                    <div className="absolute inset-0 bg-black/40 opacity-0 group-hover/image:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                      <div className="bg-primary/90 rounded-full p-4 group-hover/image:scale-110 transition-transform duration-300">
+                    <div className="absolute inset-0 bg-black/40 opacity-0 group-hover/image:opacity-100 transition-opacity duration-300 motion-reduce:transition-none flex items-center justify-center">
+                      <div className="bg-primary/90 rounded-full p-4">
                         <svg
                           className="h-8 w-8 text-white"
                           fill="none"
                           stroke="currentColor"
                           viewBox="0 0 24 24"
+                          aria-hidden="true"
                         >
                           <path
                             strokeLinecap="round"
@@ -302,84 +278,37 @@ export default function Projects() {
                   )}
                 </div>
 
-                {/* Content */}
-                <div
-                  className={`relative p-6 ${
-                    project.featured ? "lg:p-8" : ""
-                  } flex flex-col flex-grow`}
-                >
-                  {/* Project Number */}
-                  <span className="font-mono text-primary/50 text-sm mb-2">
-                    {`0${index + 1}`}
-                  </span>
-
-                  {/* Title */}
-                  <h3
-                    className={`font-mono font-bold mb-3 ${
-                      project.featured ? "text-2xl lg:text-3xl" : "text-xl"
-                    }`}
-                  >
+                {/* Title row with actions */}
+                <div className="mt-5 flex items-start justify-between gap-3">
+                  <h3 className="min-w-0 font-mono text-xl font-bold">
                     {project.title}
                   </h3>
-
-                  {/* Description */}
-                  <p
-                    className={`text-muted-foreground mb-4 flex-grow ${
-                      project.featured ? "text-base lg:text-lg" : "text-sm"
-                    }`}
-                  >
-                    {project.description}
-                  </p>
-
-                  {/* Tags */}
-                  <div className="flex flex-wrap gap-2 mb-6">
-                    {project.tags.map((tag) => (
-                      <motion.div key={tag} whileHover={{ scale: 1.1, y: -2 }}>
-                        <Badge
-                          variant="secondary"
-                          className="font-mono text-xs hover:bg-primary/20 hover:border-primary/50 transition-all duration-300 cursor-default"
-                        >
-                          {tag}
-                        </Badge>
-                      </motion.div>
-                    ))}
-                  </div>
-
-                  {/* Links */}
-                  <div className="flex gap-3 mt-auto flex-wrap">
+                  <div className="flex shrink-0 items-center gap-2 opacity-0 transition-opacity duration-300 motion-reduce:transition-none group-hover:opacity-100 group-focus-within:opacity-100 [@media(hover:none)]:opacity-100">
                     {project.videoUrl && (
                       <Button
                         variant="outline"
-                        size="sm"
-                        className="font-mono group/btn hover:bg-primary hover:text-primary-foreground hover:border-primary hover:scale-105 hover:ring-2 hover:ring-accent hover:ring-offset-2 hover:ring-offset-card transition-all duration-300"
+                        size="icon-sm"
                         onClick={() => setSelectedVideo(project.videoUrl)}
                         aria-label={`Watch demo video of ${project.title}`}
                       >
-                        <Play className="h-4 w-4 mr-2" />
-                        Watch Demo
+                        <Play />
                       </Button>
                     )}
                     {project.githubUrl && (
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        className="font-mono group/btn hover:bg-primary hover:text-primary-foreground hover:border-primary hover:scale-105 hover:ring-2 hover:ring-accent hover:ring-offset-2 hover:ring-offset-card transition-all duration-300"
-                        asChild
-                      >
+                      <Button variant="outline" size="icon-sm" asChild>
                         <a
                           href={project.githubUrl}
                           target="_blank"
                           rel="noopener noreferrer"
                           aria-label={`View source code for ${project.title} on GitHub`}
                         >
-                          <Github className="h-4 w-4 mr-2" />
-                          Code
+                          <Github />
                         </a>
                       </Button>
                     )}
                     <Button
                       size="sm"
-                      className="font-mono group/btn hover:scale-105 hover:ring-2 hover:ring-accent hover:ring-offset-2 hover:ring-offset-card transition-all duration-300"
+                      className="font-mono"
                       asChild={!project.liveUrl.startsWith("#")}
                       onClick={
                         project.liveUrl.startsWith("#")
@@ -399,7 +328,7 @@ export default function Projects() {
                     >
                       {project.liveUrl.startsWith("#") ? (
                         <>
-                          <ExternalLink className="h-4 w-4 mr-2" />
+                          <ExternalLink />
                           Live Demo
                         </>
                       ) : (
@@ -408,7 +337,7 @@ export default function Projects() {
                           target="_blank"
                           rel="noopener noreferrer"
                         >
-                          <ExternalLink className="h-4 w-4 mr-2" />
+                          <ExternalLink />
                           Live Demo
                         </a>
                       )}
@@ -416,16 +345,29 @@ export default function Projects() {
                   </div>
                 </div>
 
-                {/* Decorative corner accent */}
-                <div
-                  className={`absolute top-0 right-0 w-20 h-20 bg-gradient-to-br ${project.gradient} opacity-10 blur-2xl group-hover:opacity-20 transition-opacity`}
-                />
+                {/* Tags */}
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {project.tags.map((tag) => (
+                    <Badge
+                      key={tag}
+                      variant="secondary"
+                      className="rounded-full px-3 py-1 font-mono text-xs cursor-default"
+                    >
+                      {tag}
+                    </Badge>
+                  ))}
+                </div>
+
+                {/* Description */}
+                <p className="mt-4 text-sm text-muted-foreground">
+                  {project.description}
+                </p>
               </motion.div>
             ))}
           </div>
 
           {/* Show More/Less Button */}
-          {projects.length > 5 && (
+          {projects.length > INITIAL_COUNT && (
             <motion.div
               variants={itemVariants}
               className="text-center mt-12 mb-12"
@@ -443,7 +385,7 @@ export default function Projects() {
                 />
                 {showAll
                   ? "Show Less"
-                  : `Show More (${projects.length - 5} more)`}
+                  : `Show More (${projects.length - INITIAL_COUNT} more)`}
               </Button>
             </motion.div>
           )}

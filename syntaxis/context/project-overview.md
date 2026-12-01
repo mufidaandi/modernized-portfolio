@@ -1,6 +1,6 @@
 # Modernized Portfolio - Project Overview
 
-<!-- syntaxis:source-hash bc041ef85c0864c1afee9db83c1cd7ad653f8bd7b5b9187327243574630ab687 -->
+<!-- syntaxis:source-hash a60b92252f566e165462bfac88d398477866a9618a7c8ff1e12950932f4e89d0 -->
 
 > Next.js developer portfolio (heymufi.com) for recruiters, plus a planned unlisted web-development showcase page that attracts freelance clients.
 
@@ -15,7 +15,7 @@ Mufida's portfolio presents her as a full stack developer to recruiters, but giv
 
 ## Features
 
-Build-plan order. Features 1-6 are shipped. 7-12 are marked moved to a separate showcase project (tracked in that project's build plan, not here). 13 is planned.
+Build-plan order. Features 1-6, 13 and 14 are shipped. 7-12 are marked moved to a separate showcase project (tracked in that project's build plan, not here).
 
 1. **Page shell and theming** (shipped) - layout, fonts, metadata, light/dark theme, Navbar, Footer.
 2. **Hero and About** (shipped) - typing-effect hero, about section.
@@ -29,7 +29,8 @@ Build-plan order. Features 1-6 are shipped. 7-12 are marked moved to a separate 
 10. **Ask Dra. Andi case study** - telehealth platform: booking, payments, consultations, documents, portals.
 11. **Services and call to action** - what she builds for small businesses, contact path to the email API.
 12. **Showcase polish and QA** - responsive and WCAG 2.1 AA pass, metadata/share preview, verify the page is unlisted.
-13. **New projects: Ask Dra. Andi, dosyn, Quizzer** (planned) - three new cards in the existing Projects section, same card format, placed after the AI Chatbot card.
+13. **New projects: Ask Dra. Andi, dosyn, Quizzer** (shipped) - three new cards in the existing Projects section, same card format, placed after the AI Chatbot card.
+14. **Projects section card redesign** (shipped) - borderless screenshot-first cards in an equal 3-column grid, with a rounded panel and action buttons revealed on hover/focus.
 
 ## Data model
 

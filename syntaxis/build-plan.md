@@ -26,3 +26,4 @@ Moved to a separate project (freelance showcase). Decision: the showcase is its 
 New:
 
 - [x] 13. **New projects: Ask Dra. Andi, dosyn, Quizzer** - three new cards in the Projects section, in the existing card format, placed after the AI Chatbot card
+- [x] 14. **Projects section card redesign** - borderless screenshot-first cards in an equal 3-column grid, with a rounded panel and action buttons revealed on hover/focus
